@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SecurSSL | SSL/TLS Certificate Analyzer</title>
+  <!-- Meta Tags for SEO -->
+  <meta name="description" content="Validate SSL/TLS certificates instantly. Fetch Common Name, Issuer, Subject, Expiry, Days Remaining, Signature Algorithms, and TLS details on a sleek cyber dashboard.">
+  <meta name="keywords" content="SSL checker, TLS scanner, SSL validation, cybersecurity tools, certificate expiry check">
+  <meta name="author" content="Malik Abubakar Ali">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  
+  <div class="glow-bg"></div>
+  <div class="glow-bg-secondary"></div>
+
+  <div class="app-wrapper">
+    <!-- Header -->
+    <header class="main-header">
+      <div class="logo">
+        <svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <path d="M12 8v4"/>
+          <path d="M12 16h.01"/>
+        </svg>
+        <span class="logo-text">Secur<span class="logo-highlight">SSL</span></span>
+      </div>
+
+      <div class="controls">
+        <!-- Theme Toggle -->
+        <button id="theme-toggle" class="theme-btn" aria-label="Toggle dark/light mode">
+          <!-- Sun Icon (visible in Dark mode) -->
+          <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <!-- Moon Icon (visible in Light mode) -->
+          <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content Layout -->
+    <main class="main-layout">
+      
+      <!-- Left Column: Checker Control and History -->
+      <section class="control-panel">
+        <!-- Search Card -->
+        <div class="glass-card search-card">
+          <h2 class="card-title">SSL Certificate Checker</h2>
+          <p class="card-subtitle">Analyze, verify, and inspect SSL/TLS certificates for any public hostname.</p>
+          
+          <form id="check-form" class="search-form">
+            <div class="input-wrapper">
+              <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="2" y1="12" x2="22" y2="12"></line>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+              </svg>
+              <input type="text" id="domain-input" placeholder="e.g., google.com" required autocomplete="off" spellcheck="false">
+            </div>
+
+            <div class="action-buttons">
+              <button type="submit" id="submit-btn" class="btn btn-primary">
+                <span class="btn-text">Check Certificate</span>
+                <svg class="btn-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+              
+              <button type="button" id="clear-btn" class="btn btn-secondary">
+                <span>Clear</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- History Card -->
+        <div class="glass-card history-card">
+          <div class="history-header">
+            <h3 class="card-title-sm">Search History</h3>
+            <button id="clear-history" class="text-btn">Clear History</button>
+          </div>
+          <div id="history-list" class="history-list">
+            <!-- Dynamically populated -->
+            <p class="empty-history">No search history yet.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Column: Results & Dashboard -->
+      <section class="results-panel">
+        
+        <!-- Welcome Card (Initial state) -->
+        <div id="welcome-state" class="glass-card welcome-card">
+          <div class="cyber-shield-graphic">
+            <svg class="shield-watermark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <h3>Ready for SSL Inspection</h3>
+          <p>Enter a domain name on the left to inspect its security parameters, certificate validity, expiration warnings, public key details, and TLS cipher suites.</p>
+        </div>
+
+        <!-- Loading State -->
+        <div id="loading-state" class="glass-card loading-card hidden">
+          <div class="loader-container">
+            <div class="radar-scanner">
+              <div class="radar-beam"></div>
+              <div class="radar-grid"></div>
+            </div>
+          </div>
+          <h3 class="loading-text">Analyzing Connection &amp; Certificates...</h3>
+          <p>Establishing encrypted socket connection on port 443...</p>
+        </div>
+
+        <!-- Error State -->
+        <div id="error-state" class="glass-card error-card hidden">
+          <div class="error-header">
+            <div class="error-badge-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <octagon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2"></octagon>
+                <line x1="12" y1="8" x2="12" y2="12"></line>
+                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+              </svg>
+            </div>
+            <h3>Inspection Failed</h3>
+          </div>
+          <p id="error-message" class="error-message">Unable to connect to domain.</p>
+        </div>
+
+        <!-- Dashboard Result State -->
+        <div id="results-dashboard" class="hidden">
+          
+          <!-- Top Row: Overview Header -->
+          <div class="glass-card result-header-card">
+            <div class="result-title-section">
+              <div class="host-info">
+                <span class="sub-label">SECURE SITE CHECKED</span>
+                <h2 id="result-domain" class="dashboard-domain">google.com</h2>
+              </div>
+              <div id="status-badge-container">
+                <!-- Dynamically rendered badge -->
+              </div>
+            </div>
+            
+            <!-- Warning block if certificate is valid but untrusted (e.g. self-signed or hostname mismatch) -->
+            <div id="trust-warning" class="trust-warning hidden">
+              <svg class="warning-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                <line x1="12" y1="9" x2="12" y2="13"></line>
+                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+              </svg>
+              <div>
+                <span class="warning-title">Security Alert: Untrusted Connection</span>
+                <p id="warning-reason" class="warning-desc">The SSL certificate could not be verified by a trusted root Certificate Authority. (Self-signed or hostname mismatch)</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Grid Dashboard Details -->
+          <div class="dashboard-grid">
+            
+            <!-- Validity Gauges -->
+            <div class="glass-card detail-card span-2 highlight-card">
+              <h4 class="detail-title">Certificate Lifespan &amp; Validity</h4>
+              
+              <div class="validity-container">
+                <!-- Days remaining section -->
+                <div class="days-indicator">
+                  <div class="days-value">
+                    <span id="result-days" class="days-number">65</span>
+                    <span class="days-label">Days Remaining</span>
+                  </div>
+                  <!-- Progress bar -->
+                  <div class="progress-track">
+                    <div id="result-progress-bar" class="progress-fill" style="width: 72%;"></div>
+                  </div>
+                </div>
+
+                <div class="timeline-row">
+                  <div class="timeline-point">
+                    <span class="timeline-label">Valid From</span>
+                    <span id="result-valid-from" class="timeline-date">Jun 08, 2026</span>
+                  </div>
+                  <div class="timeline-point text-right">
+                    <span class="timeline-label">Expires On</span>
+                    <span id="result-valid-to" class="timeline-date">Aug 31, 2026</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Subject & Issuer Details -->
+            <div class="glass-card detail-card">
+              <h4 class="detail-title">Certificate Subject</h4>
+              <div class="detail-item">
+                <span class="detail-label">Common Name (CN)</span>
+                <span id="result-cn" class="detail-value text-glow">*.google.com</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Subject DN</span>
+                <div id="result-subject-raw" class="detail-value-scroll">CN=*.google.com</div>
+              </div>
+            </div>
+
+            <div class="glass-card detail-card">
+              <h4 class="detail-title">Certificate Issuer</h4>
+              <div class="detail-item">
+                <span class="detail-label">Organization / CN</span>
+                <span id="result-issuer" class="detail-value text-glow">Google Trust Services</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Issuer DN</span>
+                <div id="result-issuer-raw" class="detail-value-scroll">C=US, O=Google Trust Services, CN=WR2</div>
+              </div>
+            </div>
+
+            <!-- Cryptographic Details -->
+            <div class="glass-card detail-card">
+              <h4 class="detail-title">Cryptographic Details</h4>
+              <div class="detail-item">
+                <span class="detail-label">Signature Algorithm</span>
+                <span id="result-sig-algorithm" class="detail-value-badge">sha256WithRSAEncryption</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Public Key Info</span>
+                <span id="result-pub-key" class="detail-value">ECDSA (Curve: prime256v1)</span>
+              </div>
+            </div>
+
+            <!-- TLS & Cipher Details -->
+            <div class="glass-card detail-card">
+              <h4 class="detail-title">Session Connection</h4>
+              <div class="detail-item">
+                <span class="detail-label">TLS Protocol Version</span>
+                <span id="result-tls-version" class="detail-value-badge cipher-badge">TLSv1.3</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Negotiated Cipher Suite</span>
+                <span id="result-cipher" class="detail-value-code">TLS_AES_256_GCM_SHA384</span>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Action bar -->
+          <div class="dashboard-actions">
+            <button id="copy-details-btn" class="btn btn-secondary">
+              <svg class="btn-icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span>Copy Certificate Details</span>
+            </button>
+          </div>
+
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="cyber-footer">
+      <div class="footer-grid">
+        <div class="footer-left">
+          <p class="copyright">&copy; 2026 All Rights Reserved</p>
+        </div>
+        <div class="footer-center">
+          <p class="author">Crafted by <span class="author-highlight">BakarCipher</span></p>
+        </div>
+        <div class="footer-right">
+          <a href="https://www.linkedin.com/in/bakarcipher/" target="_blank" rel="noopener noreferrer" class="footer-link">
+            <svg class="link-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M20.45 2H3.55A1.55 1.55 0 0 0 2 3.55v16.9A1.55 1.55 0 0 0 3.55 22h16.9A1.55 1.55 0 0 0 22 20.45V3.55A1.55 1.55 0 0 0 20.45 2ZM8 19H5V9.5h3ZM6.5 8.2a1.73 1.73 0 1 1 0-3.46 1.73 1.73 0 0 1 0 3.46ZM19 19h-3v-4.62c0-1.1-.02-2.52-1.54-2.52s-1.77 1.2-1.77 2.44V19h-3V9.5h2.88v1.3h.04a3.16 3.16 0 0 1 2.84-1.56c3.04 0 3.55 2 3.55 4.6Z"></path>
+            </svg>
+            LinkedIn
+          </a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

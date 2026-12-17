@@ -1,0 +1,22 @@
+{
+  "name": "ssl-certificate-checker",
+  "version": "1.0.0",
+  "description": "A modern, responsive SSL Certificate Checker web application using HTML, CSS, JS, Node.js, and Express.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "ssl",
+    "tls",
+    "certificate",
+    "checker",
+    "express"
+  ],
+  "author": "Malik Abubakar Ali",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.22.3"
+  }
+}
